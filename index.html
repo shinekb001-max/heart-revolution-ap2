@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>가슴 명상 — 두려움에서 사랑으로</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;600&display=swap');
+
+    :root {
+      --bg: #FEF0EA;
+      --card: rgba(255, 252, 250, 0.95);
+      --primary: #D4735A;
+      --primary-light: #E8967E;
+      --primary-soft: #F9C5B5;
+      --accent: #FDE8DF;
+      --text: #3A2E2A;
+      --text-mid: #6B5750;
+      --text-light: #9E8880;
+      --border: #F0DDD5;
+      --white: #FFFFFF;
+      --shadow: 0 24px 64px rgba(180, 80, 55, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Background ── */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      top: -180px; right: -180px;
+      background: radial-gradient(circle, rgba(232, 150, 126, 0.18) 0%, transparent 65%);
+      animation: float1 9s ease-in-out infinite;
+    }
+    body::after {
+      width: 440px; height: 440px;
+      bottom: -100px; left: -120px;
+      background: radial-gradient(circle, rgba(249, 197, 181, 0.2) 0%, transparent 65%);
+      animation: float2 11s ease-in-out infinite;
+    }
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-18px,22px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(14px,-18px)} }
+
+    /* ── App ── */
+    #app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 30px;
+      padding: 36px 28px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ── Section transitions ── */
+    .section { display: none; }
+    .section.active {
+      display: block;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Typography ── */
+    .page-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .page-desc {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      text-align: center;
+      font-weight: 300;
+    }
+
+    .serif-quote {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text);
+      text-align: center;
+      font-weight: 300;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 22px 0;
+    }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: linear-gradient(135deg, rgba(212, 115, 90, 0.07), rgba(249, 197, 181, 0.12));
+      border-left: 3px solid var(--primary-soft);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      margin: 18px 0;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+
+    .center-box {
+      background: linear-gradient(135deg, #FFF5F1, #FFF0E8);
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin: 20px 0;
+      text-align: center;
+      border: 1px solid rgba(212, 115, 90, 0.15);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1;
+      margin-top: 10px;
+    }
+    .btn:active { transform: scale(0.975); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(212, 115, 90, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(212, 115, 90, 0.45); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text-mid);
+    }
+    .btn-outline:hover { border-color: var(--primary-soft); color: var(--primary); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-light);
+      font-size: 0.82rem;
+      padding: 10px;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+    }
+    .btn-ghost:hover { color: var(--text-mid); }
+
+    /* ── Input / Textarea ── */
+    textarea, input[type="text"] {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFAF7;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.7;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 14px;
+    }
+    textarea { height: 126px; }
+    textarea:focus, input[type="text"]:focus { border-color: var(--primary-soft); }
+    textarea::placeholder, input::placeholder { color: var(--text-light); }
+
+    /* ── Emotion grid ── */
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 20px 0 8px;
+    }
+    .emo-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .emo-btn .emo-icon { font-size: 1.4rem; display: block; margin-bottom: 5px; }
+    .emo-btn:hover, .emo-btn.selected {
+      background: var(--accent);
+      border-color: var(--primary-soft);
+      color: var(--primary);
+    }
+    .emo-btn-wide {
+      grid-column: 1 / -1;
+      padding: 12px;
+    }
+
+    /* ── Chips ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .chip {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 15px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      color: var(--text-mid);
+    }
+    .chip:hover, .chip.selected {
+      background: var(--accent);
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* ── Intensity grid ── */
+    .intensity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .int-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .int-btn .int-icon { font-size: 1.7rem; display: block; margin-bottom: 7px; }
+    .int-btn .int-label { font-size: 0.85rem; color: var(--text-mid); font-weight: 400; }
+    .int-btn:hover {
+      border-color: var(--primary-soft);
+      background: var(--accent);
+    }
+    .int-btn:hover .int-label { color: var(--primary); }
+
+    /* ── Vanished options ── */
+    .choice-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .choice-card:hover { border-color: var(--primary-soft); background: var(--accent); }
+    .choice-card .cc-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .choice-card .cc-title { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .choice-card .cc-sub { font-size: 0.8rem; color: var(--text-light); }
+
+    /* ── Breathing animation ── */
+    .breathe-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,115,90,0.18) 0%, rgba(249,197,181,0.08) 55%, transparent 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      font-size: 2.8rem;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.88); opacity: 0.85; }
+      50%       { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* ── Experience card ── */
+    .exp-card {
+      background: linear-gradient(135deg, #FFF6F2, #FFEFE8);
+      border-radius: 22px;
+      padding: 32px 20px;
+      margin: 22px 0;
+      text-align: center;
+      border: 1px solid rgba(212,115,90,0.18);
+    }
+    .exp-text {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.22rem;
+      line-height: 2.1;
+      color: var(--text);
+      font-weight: 300;
+    }
+    .exp-text .em { color: var(--primary); font-weight: 600; }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    .progress-label {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* ── Scrollable intro ── */
+    .intro-body {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .intro-body::-webkit-scrollbar { width: 3px; }
+    .intro-body::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
+    .intro-body::-webkit-scrollbar-thumb { background: var(--primary-soft); border-radius: 2px; }
+    .intro-sec { margin-bottom: 22px; }
+    .intro-sec h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .intro-sec p {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    /* ── Page icon ── */
+    .page-icon { text-align: center; font-size: 2.8rem; margin-bottom: 14px; }
+
+    /* ── Completion glow ── */
+    .glow-circle {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,115,90,0.25), transparent 70%);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 3rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%,100%{ box-shadow: 0 0 20px rgba(212,115,90,0.2); }
+      50%    { box-shadow: 0 0 45px rgba(212,115,90,0.42); }
+    }
+
+    /* ── Round indicator ── */
+    .round-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    /* ── Input label ── */
+    .input-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div class="card">
+
+    <!-- ════════════════════════════════════
+         S0. 인트로 안내
+    ════════════════════════════════════ -->
+    <div id="s-intro" class="section active">
+      <div class="page-icon">🌸</div>
+      <h1 class="page-title">두려움에 대한<br>명상 안내</h1>
+      <p class="page-desc" style="margin: 8px 0 20px;">두려움에서 사랑으로</p>
+
+      <div class="intro-body">
+        <div class="intro-sec">
+          <h3>감정이 찾아오는 이유</h3>
+          <p>우리는 삶 속에서 수많은 감정을 체험합니다. 아픔을 통해 건강의 소중함을, 결핍을 통해 풍요를, <strong>두려움을 통해 사랑을</strong> 배웁니다.<br><br>고통스러운 감정도 삶에 우연히 잘못 들어온 것이 아닙니다. 우리를 더 깊은 이해와 성장으로 이끄는 과정입니다.</p>
+        </div>
+        <div class="highlight">
+          어떤 감정이 자꾸만 되풀이되어 올라온다면, 그것은 아직 충분히 느껴지고 이해되지 못한 체험의 흔적일 수 있습니다.
+        </div>
+        <div class="intro-sec">
+          <h3>두려움 명상이란?</h3>
+          <p>두려움은 모든 부정적 감정의 총체적인 이름입니다. 이 명상은 감정을 양파 껍질처럼 벗기는 과정입니다.<br><br>불안, 슬픔, 외로움, 수치심, 분노는 물론 말로 꺼내기 어려운 감정, 스스로도 당황스러운 마음까지 — 이 명상 안에서는 제외되는 감정이 없습니다.</p>
+        </div>
+        <div class="intro-sec">
+          <h3>심장과 머리의 대화</h3>
+          <p>이 과정은 <strong>심장</strong>(지금 실제로 느껴지는 감정)과 <strong>머리</strong>(판단 없이 감정을 바라보며 이름 붙이기)의 대화처럼 이루어집니다.<br><br>감정을 없애려 하기보다, 있는 그대로 알아차리고 받아들여 체험해주는 것에 초점이 있습니다.</p>
+        </div>
+        <div class="highlight">
+          두려움의 에너지가 색(色)에서 공(空)으로 돌아갈 때, 우리는 해방감과 시원함을 느끼게 됩니다.<br>두려움의 가장 안쪽에는 <strong>사랑의 씨앗</strong>이 있습니다.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <button class="btn btn-primary" onclick="goto('consent')">안내를 읽었습니다</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S1. 동의
+    ════════════════════════════════════ -->
+    <div id="s-consent" class="section">
+      <div class="page-icon">🤝</div>
+      <h1 class="page-title">명상 시작 전</h1>
+
+      <div class="center-box">
+        <p class="serif-quote">위 안내를 읽고,<br>명상 실습을 진행하는 것에<br>동의하십니까?</p>
+      </div>
+
+      <button class="btn btn-primary" onclick="goto('guide')">네, 동의합니다</button>
+      <button class="btn btn-outline" onclick="goto('intro')" style="margin-top:10px;">다시 안내 읽기</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S2. 실습 안내
+    ════════════════════════════════════ -->
+    <div id="s-guide" class="section">
+      <div class="page-eyebrow">실습 안내</div>
+      <h1 class="page-title">잠시 멈춰보세요</h1>
+
+      <div class="breathe-ring">🫧</div>
+
+      <div class="center-box">
+        <p class="page-desc" style="color: var(--text-mid);">
+          조용한 환경에서<br>
+          잠시 호흡을 가다듬고<br>
+          천천히 진행해 주세요.<br><br>
+          잘하려고 노력하기보다,<br>
+          <strong style="color:var(--text);">지금 느껴지는 것을 있는 그대로</strong><br>
+          느끼는 것이 가장 중요합니다.
+        </p>
+      </div>
+
+      <button class="btn btn-primary" onclick="goto('situation')">준비되었습니다</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S3. 상황 입력
+    ════════════════════════════════════ -->
+    <div id="s-situation" class="section">
+      <div class="page-eyebrow">1 / 감정 찾기</div>
+      <h1 class="page-title">다루고 싶은<br>상황을 적어주세요</h1>
+      <p class="page-desc" style="margin: 10px 0 20px;">크게 생각하지 않아도 됩니다.<br>작은 일이어도 괜찮습니다.</p>
+      <textarea id="situation-input" placeholder="지금 마음에 걸리는 상황을 간단히..."></textarea>
+      <button class="btn btn-primary" onclick="goSituation()">다음</button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:14%"></div></div>
+        <span class="progress-label">1 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S4. 눈 감고 가슴에 손
+    ════════════════════════════════════ -->
+    <div id="s-breathe" class="section">
+      <div class="page-eyebrow">2 / 가슴 느끼기</div>
+      <h1 class="page-title">가슴에 손을<br>올려보세요</h1>
+
+      <div class="breathe-ring" style="font-size:2.4rem;">🫀</div>
+
+      <p class="page-desc" style="margin-bottom: 18px;">
+        그 상황을 떠올리면서,<br>
+        <strong style="color:var(--text);">가슴의 느낌만</strong> 느껴봅니다.
+      </p>
+
+      <div class="center-box">
+        <p class="serif-quote">심장에게 말해보세요.</p>
+        <p class="serif-quote" style="color:var(--primary); font-weight:400; margin-top:10px;">
+          "이에 관한 감정을<br>하나 올려보내 줘."
+        </p>
+      </div>
+
+      <button class="btn btn-primary" onclick="goto('emotion_select')" style="margin-top:8px;">느껴보았습니다</button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:28%"></div></div>
+        <span class="progress-label">2 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S5. 감정 1차 선택
+    ════════════════════════════════════ -->
+    <div id="s-emotion_select" class="section">
+      <div class="page-eyebrow">3 / 감정 선택</div>
+      <h1 class="page-title">지금 가장 가까운<br>감정을 선택하세요</h1>
+      <div id="round-badge-wrap"></div>
+
+      <div class="emotion-grid">
+        <button class="emo-btn" onclick="selectEmotion1('불안')">
+          <span class="emo-icon">😰</span>불안
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('슬픔')">
+          <span class="emo-icon">😢</span>슬픔
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('분노')">
+          <span class="emo-icon">😠</span>분노
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('억울함')">
+          <span class="emo-icon">😤</span>억울함
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('외로움')">
+          <span class="emo-icon">🥺</span>외로움
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('수치심')">
+          <span class="emo-icon">😳</span>수치심
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('죄책감')">
+          <span class="emo-icon">😞</span>죄책감
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('무기력')">
+          <span class="emo-icon">😶</span>무기력
+        </button>
+        <button class="emo-btn" onclick="selectEmotion1('피로')">
+          <span class="emo-icon">😩</span>피로
+        </button>
+        <button class="emo-btn emo-btn-wide" onclick="selectEmotion1('기타')">
+          <span class="emo-icon">✏️</span>직접 입력
+        </button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:42%"></div></div>
+        <span class="progress-label">3 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S6. 감정 구체화 1
+    ════════════════════════════════════ -->
+    <div id="s-emotion_refine1" class="section">
+      <div class="page-eyebrow">감정 구체화</div>
+      <h1 class="page-title" id="r1-title">더 정확한 표현은?</h1>
+      <p class="page-desc" id="r1-hint" style="margin: 8px 0 6px;"></p>
+
+      <div class="chips" id="r1-chips"></div>
+
+      <p class="input-label">또는 직접 입력</p>
+      <input type="text" id="r1-input" placeholder="감정을 직접 표현해보세요...">
+      <button class="btn btn-primary" onclick="goRefine1()">다음</button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:55%"></div></div>
+        <span class="progress-label">4 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S7. 감정 구체화 2
+    ════════════════════════════════════ -->
+    <div id="s-emotion_refine2" class="section">
+      <div class="page-eyebrow">한 단계 더</div>
+      <h1 class="page-title">더 구체적으로<br>표현해보세요</h1>
+
+      <div class="highlight" id="r2-example"></div>
+
+      <input type="text" id="r2-input" placeholder="예) 무시당한 느낌에서 오는 분노">
+      <p class="page-desc" style="font-size:0.8rem; margin-bottom: 16px;">
+        잘 모르겠다면 이전 표현을 그대로 사용해도 괜찮습니다.
+      </p>
+      <button class="btn btn-primary" onclick="goRefine2()">다음</button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:68%"></div></div>
+        <span class="progress-label">5 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S8. 강도 선택
+    ════════════════════════════════════ -->
+    <div id="s-intensity" class="section">
+      <div class="page-eyebrow">감정의 강도</div>
+      <h1 class="page-title">얼마나 강하게<br>느껴지나요?</h1>
+
+      <div class="intensity-grid">
+        <button class="int-btn" onclick="selectIntensity('약함')">
+          <span class="int-icon">🌱</span>
+          <span class="int-label">약함</span>
+        </button>
+        <button class="int-btn" onclick="selectIntensity('중간')">
+          <span class="int-icon">🌿</span>
+          <span class="int-label">중간</span>
+        </button>
+        <button class="int-btn" onclick="selectIntensity('강함')">
+          <span class="int-icon">🌳</span>
+          <span class="int-label">강함</span>
+        </button>
+        <button class="int-btn" onclick="selectIntensity('매우 강함')">
+          <span class="int-icon">🌋</span>
+          <span class="int-label">매우 강함</span>
+        </button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+        <span class="progress-label">6 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S9. 체험 문장
+    ════════════════════════════════════ -->
+    <div id="s-experience" class="section">
+      <div class="page-eyebrow">7 / 온몸으로 느끼기</div>
+      <p class="page-desc" style="margin: 6px 0 4px;">이 문장을 천천히 속으로 말하며,<br>온몸으로 느껴봅니다.</p>
+
+      <div class="exp-card">
+        <div class="exp-text">
+          "<span class="em" id="exp-text">...</span>하는<br>
+          심정의 체험을<br>
+          온몸으로 느낍니다."
+        </div>
+      </div>
+
+      <p class="page-desc" style="font-size:0.82rem; margin-bottom:20px;">
+        여유를 가지고 다 느껴줍니다.<br>억지로 잘하려 하지 않아도 괜찮습니다.
+      </p>
+
+      <button class="btn btn-primary" onclick="goto('vanished')">온몸으로 느꼈습니다</button>
+      <button class="btn btn-outline" onclick="goto('rename')" style="margin-top:10px;">
+        감정 이름이 정확하지 않은 것 같아요
+      </button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+        <span class="progress-label">7 / 7</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S10. 감정 사라졌나요?
+    ════════════════════════════════════ -->
+    <div id="s-vanished" class="section">
+      <div class="page-eyebrow">확인</div>
+      <h1 class="page-title">감정이 사라졌나요?</h1>
+      <p class="page-desc" style="margin: 8px 0 20px;">느껴지는 그대로 진행해주세요.</p>
+
+      <div class="choice-card" onclick="goto('thanks')">
+        <span class="cc-icon">✨</span>
+        <div>
+          <div class="cc-title">거의 사라졌다</div>
+          <div class="cc-sub">가슴이 조금 가벼워졌습니다</div>
+        </div>
+      </div>
+
+      <div class="choice-card" onclick="goto('rename')">
+        <span class="cc-icon">🔍</span>
+        <div>
+          <div class="cc-title">아직 남아있다</div>
+          <div class="cc-sub">감정 이름을 더 정확히 해볼게요</div>
+        </div>
+      </div>
+
+      <div class="highlight" style="font-size:0.82rem; margin-top:16px;">
+        하나의 상황에도 수십 가지 감정이 있을 수 있습니다. 슬픔, 괴로움, 미안함, 무거움, 답답함, 짜증, 증오, 피곤함... 모두 나타날 수 있습니다.
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S10b. 이름 다시 찾기 (rename)
+    ════════════════════════════════════ -->
+    <div id="s-rename" class="section">
+      <div class="page-eyebrow">이름 다시 찾기</div>
+      <h1 class="page-title">조금 더 정확한<br>이름을 찾아볼게요</h1>
+
+      <div class="highlight">
+        <strong>감정이 남아있다면</strong> 이름이 정확하지 않았을 가능성이 큽니다.<br><br>
+        미움 → 증오 &nbsp;/&nbsp; 불안 → 공포<br>
+        슬픔 → 상실감 &nbsp;/&nbsp; 짜증 → 무시당한 느낌에서 오는 분노
+      </div>
+
+      <p class="input-label" style="margin-top: 4px;">새로운 감정 이름</p>
+      <input type="text" id="rename-input" placeholder="더 정확한 감정 이름을 입력해주세요...">
+      <button class="btn btn-primary" onclick="goRename()">이 감정으로 다시 느껴보기</button>
+      <button class="btn btn-ghost" onclick="goto('emotion_select')" style="margin-top:6px;">처음부터 감정 다시 선택하기</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S11. 심장아 고마워
+    ════════════════════════════════════ -->
+    <div id="s-thanks" class="section">
+      <div class="page-icon">💛</div>
+      <h1 class="page-title">심장아, 고마워</h1>
+      <p class="page-desc" style="margin: 12px 0 24px;">
+        지금 잘 하고 있습니다.<br>
+        심장에게 감사 인사를 전해주세요.
+      </p>
+      <div class="divider"></div>
+      <button class="btn btn-primary" onclick="nextEmotion()">다음 감정 만나기</button>
+      <p class="page-desc" style="font-size:0.8rem; margin: 10px 0 6px;">
+        심장에게 말해주세요:<br>
+        <em style="color:var(--primary-dark);">"심장아, 다음 감정을 올려줘."</em>
+      </p>
+      <button class="btn btn-outline" onclick="goto('heart_check')" style="margin-top:6px;">
+        심장 상태 확인하기 (마무리 여부)
+      </button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S12. 심장 상태 확인
+    ════════════════════════════════════ -->
+    <div id="s-heart_check" class="section">
+      <div class="page-eyebrow">심장 상태 확인</div>
+      <h1 class="page-title">지금 심장이<br>어떤가요?</h1>
+      <p class="page-desc" style="margin: 8px 0 20px;">
+        잠깐 눈을 감고 가슴을 느껴보세요.
+      </p>
+
+      <div class="choice-card" onclick="goto('last_emotion')">
+        <span class="cc-icon">🪨</span>
+        <div>
+          <div class="cc-title">심장이 묵직하다</div>
+          <div class="cc-sub">아직 체험할 감정이 남아있습니다</div>
+        </div>
+      </div>
+
+      <div class="choice-card" onclick="goto('final_love')">
+        <span class="cc-icon">🌊</span>
+        <div>
+          <div class="cc-title">심장이 시원하다</div>
+          <div class="cc-sub">감정의 재고가 비었습니다</div>
+        </div>
+      </div>
+
+      <div class="highlight" style="font-size:0.82rem; margin-top:4px;">
+        심장이 <strong>묵직하면</strong> 아직 영적 체험으로 전환할 감정이 남아있다는 신호입니다.<br>
+        심장이 <strong>시원하면</strong> 감정이 모두 비워졌다는 신호입니다.
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S12b. 마지막 뿌리 뽑기
+    ════════════════════════════════════ -->
+    <div id="s-last_emotion" class="section">
+      <div class="page-eyebrow">마지막 뿌리</div>
+      <h1 class="page-title">뿌리를 뽑을<br>시간입니다</h1>
+
+      <div class="exp-card">
+        <p class="exp-text" style="font-size:1rem; line-height:2;">
+          심장에게 말해주세요:<br><br>
+          "<span class="em">심장아,<br>뿌리를 뽑게 도와줘.<br>마지막으로 남은 감정을<br>올려보내 줘.</span>"
+        </p>
+      </div>
+
+      <button class="btn btn-primary" onclick="goto('emotion_select')" style="margin-top:8px;">감정 선택하기</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S13. 마지막 사랑의 체험
+    ════════════════════════════════════ -->
+    <div id="s-final_love" class="section">
+      <div class="page-eyebrow">사랑의 씨앗</div>
+      <h1 class="page-title">마지막 체험</h1>
+      <p class="page-desc" style="margin: 10px 0 6px;">
+        두려움의 가장 안쪽에는 사랑의 씨앗이 있습니다.<br>
+        이제 마지막으로, 사랑의 감정을 온몸으로 느낍니다.
+      </p>
+
+      <div class="exp-card">
+        <div class="exp-text">
+          "<span class="em" id="love-target">그 상황의 대상</span>을<br>
+          사랑하는 심정의 체험을<br>
+          온몸으로 느낍니다."
+        </div>
+      </div>
+
+      <p class="page-desc" style="font-size:0.8rem; margin-bottom:20px;">
+        천천히, 여유 있게 느껴봅니다.
+      </p>
+
+      <button class="btn btn-primary" onclick="goto('complete')">느꼈습니다</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         S14. 완성
+    ════════════════════════════════════ -->
+    <div id="s-complete" class="section">
+      <div class="glow-circle">🌸</div>
+      <h1 class="page-title">명상을 마쳤습니다</h1>
+      <p class="page-desc" style="margin: 14px 0 22px;">
+        오늘도 심장과 함께해 주셨습니다.<br>
+        수고하셨습니다.
+      </p>
+
+      <div class="center-box">
+        <p class="serif-quote" style="font-size:0.95rem; color:var(--text-mid);">
+          두려움은 사랑을 배우게 하는 과정입니다.<br><br>
+          당신은 지금<br>더 깊은 사랑으로 나아가고 있습니다. 🌷
+        </p>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:22px;" onclick="location.reload()">처음으로 돌아가기</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ══════════════════════════════════════
+     State
+  ══════════════════════════════════════ */
+  const state = {
+    situation: '',
+    emotion1: '',   // 1차 선택
+    emotion2: '',   // 2차 구체화
+    emotion3: '',   // 3차 구체화 (최종)
+    intensity: '',
+    current: 'intro',
+    round: 0        // 몇 번째 감정 루프
+  };
+
+  const emotionSubs = {
+    '불안':  ['공포', '초조함', '압박감', '긴장', '두려움', '걱정'],
+    '슬픔':  ['상실감', '허탈함', '공허', '서운함', '우울', '비통함'],
+    '분노':  ['짜증', '증오', '격분', '반감', '화남', '적대감'],
+    '억울함':['부당함', '인정받지 못함', '억압', '무시당함', '억눌림'],
+    '외로움':['고립', '소외', '단절', '버려진 느낌', '그리움'],
+    '수치심':['창피함', '부끄러움', '자존감 하락', '노출 공포', '수모'],
+    '죄책감':['미안함', '후회', '자책', '책임감 과잉', '죄스러움'],
+    '무기력':['의욕 없음', '포기', '무력감', '탈진', '허탈'],
+    '피로':  ['지침', '번아웃', '정신적 피로', '과부하', '소진'],
+    '기타':  []
+  };
+
+  const refine2Examples = {
+    '불안':  '예) 통제할 수 없다는 공포',
+    '슬픔':  '예) 잃어버린 것에 대한 상실감',
+    '분노':  '예) 무시당한 느낌에서 오는 분노',
+    '억울함':'예) 인정받지 못해 쌓인 억울함',
+    '외로움':'예) 단절된 느낌에서 오는 고립감',
+    '수치심':'예) 드러났다는 두려움에서 오는 수치심',
+    '죄책감':'예) 충분히 하지 못했다는 자책감',
+    '무기력':'예) 어떻게 해도 안 된다는 무력감',
+    '피로':  '예) 더 이상 버티지 못하는 번아웃',
+    '기타':  '예) 뭔가 잘못될 것 같은 막연한 불안'
+  };
+
+  /* ══════════════════════════════════════
+     Navigation
+  ══════════════════════════════════════ */
+  function goto(id) {
+    // Side-effects before transition
+    if (id === 'final_love') {
+      const hint = state.situation.length > 0
+        ? state.situation.substring(0, 20) + (state.situation.length > 20 ? '...' : '')
+        : '그 상황의 대상';
+      document.getElementById('love-target').textContent = hint;
+    }
+    document.getElementById('s-' + state.current).classList.remove('active');
+    state.current = id;
+    document.getElementById('s-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ══════════════════════════════════════
+     Step handlers
+  ══════════════════════════════════════ */
+  function goSituation() {
+    const val = document.getElementById('situation-input').value.trim();
+    if (!val) { alert('상황을 간단히 적어주세요.'); return; }
+    state.situation = val;
+    goto('breathe');
+  }
+
+  function selectEmotion1(emotion) {
+    state.emotion1 = emotion;
+    state.emotion2 = '';
+    state.emotion3 = '';
+
+    // Build refine1 UI
+    const isOther = emotion === '기타';
+    document.getElementById('r1-title').textContent =
+      isOther ? '어떤 감정인가요?' : `'${emotion}'를 더 정확히 표현하면?`;
+    document.getElementById('r1-hint').textContent =
+      isOther ? '느껴지는 감정을 직접 표현해보세요.' :
+      '아래에서 선택하거나 직접 입력하세요.';
+    document.getElementById('r1-input').value = '';
+
+    const chips = emotionSubs[emotion] || [];
+    const wrap = document.getElementById('r1-chips');
+    wrap.innerHTML = '';
+    chips.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.textContent = c;
+      btn.onclick = () => {
+        wrap.querySelectorAll('.chip').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('r1-input').value = c;
+      };
+      wrap.appendChild(btn);
+    });
+
+    goto('emotion_refine1');
+  }
+
+  function goRefine1() {
+    const val = document.getElementById('r1-input').value.trim();
+    if (!val) { alert('감정을 선택하거나 직접 입력해주세요.'); return; }
+    state.emotion2 = val;
+
+    // Build refine2 UI
+    const ex = refine2Examples[state.emotion1] || '예) 이 감정에 대한 더 구체적인 표현';
+    document.getElementById('r2-example').innerHTML =
+      `<strong>${state.emotion2}</strong>를 한 단계 더 구체적으로 표현해보세요.<br><br>${ex}`;
+    document.getElementById('r2-input').value = '';
+
+    goto('emotion_refine2');
+  }
+
+  function goRefine2() {
+    const val = document.getElementById('r2-input').value.trim();
+    state.emotion3 = val || state.emotion2;
+    goto('intensity');
+  }
+
+  function selectIntensity(level) {
+    state.intensity = level;
+    document.getElementById('exp-text').textContent = state.emotion3 || state.emotion2 || state.emotion1;
+    goto('experience');
+  }
+
+  function goRename() {
+    const val = document.getElementById('rename-input').value.trim();
+    if (!val) { alert('감정 이름을 입력해주세요.'); return; }
+    state.emotion3 = val;
+    document.getElementById('exp-text').textContent = val;
+    document.getElementById('rename-input').value = '';
+    goto('experience');
+  }
+
+  function nextEmotion() {
+    state.round++;
+    updateRoundBadge();
+    goto('emotion_select');
+  }
+
+  function updateRoundBadge() {
+    const wrap = document.getElementById('round-badge-wrap');
+    if (state.round > 0) {
+      wrap.innerHTML = `<div class="round-badge">${state.round + 1}번째 감정</div>`;
+    } else {
+      wrap.innerHTML = '';
+    }
+  }
+
+  // init
+  updateRoundBadge();
+</script>
+</body>
+</html>
